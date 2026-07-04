@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}خانه - پورتفولیو{% endblock %}
+
+{% block content %}
+<div class="container">
+    <section class="hero">
+        <h1>سلام! من ابوالفضل هاشمی  هستم</h1>
+        <div class="typing"></div>
+        <p>به دنیای کد و خلاقیت خوش آمدی. اینجا جایی‌ست که ایده‌ها به واقعیت تبدیل می‌شوند.</p>
+    </section>
+
+    <section>
+        <div class="section-title">
+            <i class="fas fa-rocket"></i>
+            <span>آخرین پروژه‌ها</span>
+        </div>
+        <div class="project-grid">
+            {% for project in projects %}
+            <div class="project-card">
+                {% if project.image %}
+                <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                {% else %}
+                <img src="{% static 'images/default.png' %}" alt="پیش‌فرض">
+                {% endif %}
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.description|truncatewords:15 }}</p>
+                <a href="{{ project.github_link }}" target="_blank">
+                    <i class="fab fa-github"></i> مشاهده در گیت‌هاب
+                </a>
+            </div>
+            {% empty %}
+            <p style="grid-column:1/-1; text-align:center; opacity:0.5;">هنوز پروژه‌ای ثبت نشده</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

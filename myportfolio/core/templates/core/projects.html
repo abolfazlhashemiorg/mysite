@@ -1,0 +1,93 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}پروژه‌ها{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- ===== هدر صفحه ===== -->
+    <div class="page-header">
+        <h1>🚀 پروژه‌های من</h1>
+        <p>تمام پروژه‌هایی که تا الان ساختم</p>
+    </div>
+
+    <!-- ===== بخش فیلتر (اختیاری) ===== -->
+    <div class="filter-section">
+        <button class="filter-btn active" data-filter="all">همه</button>
+        <button class="filter-btn" data-filter="django">جنگو</button>
+        <button class="filter-btn" data-filter="react">ری‌اکت</button>
+        <button class="filter-btn" data-filter="python">پایتون</button>
+    </div>
+
+    <!-- ===== گرید پروژه‌ها ===== -->
+    <div class="project-grid">
+        {% for project in projects %}
+        <div class="project-card" data-category="{{ project.category|default:'django' }}">
+            <!-- ===== تصویر ===== -->
+            {% if project.image %}
+            <div class="project-image">
+                <img src="{{ project.image.url }}" alt="{{ project.title }}">
+                <div class="project-overlay">
+                    <a href="{{ project.github_link }}" target="_blank" class="btn-overlay">
+                        <i class="fab fa-github"></i> مشاهده در گیت‌هاب
+                    </a>
+                </div>
+            </div>
+            {% else %}
+            <div class="project-image">
+                <img src="{% static 'images/default.png' %}" alt="پیش‌فرض">
+                <div class="project-overlay">
+                    <span class="no-link">بدون لینک</span>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- ===== محتوای کارت ===== -->
+            <div class="project-content">
+                <div class="project-tags">
+                    <span class="tag tag-django">جنگو</span>
+                    <span class="tag tag-react">ری‌اکت</span>
+                </div>
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.description|truncatewords:25 }}</p>
+                <div class="project-footer">
+                    <span class="project-date">
+                        <i class="fas fa-calendar-alt"></i> {{ project.created_at|date:"Y/m/d" }}
+                    </span>
+                    {% if project.github_link %}
+                    <a href="{{ project.github_link }}" target="_blank" class="github-link">
+                        <i class="fab fa-github"></i> کد منبع
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <p>هنوز پروژه‌ای ثبت نشده!</p>
+            <span>اولین پروژه خود را اضافه کنید</span>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- ===== صفحه‌بندی (اختیاری) ===== -->
+    {% if projects.has_other_pages %}
+    <div class="pagination">
+        {% if projects.has_previous %}
+        <a href="?page=1">&laquo; اولین</a>
+        <a href="?page={{ projects.previous_page_number }}">قبلی</a>
+        {% endif %}
+
+        <span class="current-page">
+            صفحه {{ projects.number }} از {{ projects.paginator.num_pages }}
+        </span>
+
+        {% if projects.has_next %}
+        <a href="?page={{ projects.next_page_number }}">بعدی</a>
+        <a href="?page={{ projects.paginator.num_pages }}">آخرین &raquo;</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

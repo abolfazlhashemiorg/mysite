@@ -1,0 +1,27 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}یادداشت‌ها{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="page-header">
+        <h1>📝 یادداشت‌های درسی</h1>
+        <p>خلاصه‌ای از آنچه هر روز یاد می‌گیرم</p>
+    </div>
+    <div class="notes-list">
+        {% for note in notes %}
+        <div class="note-card">
+            <div class="note-header">
+                <h3>{{ note.title }}</h3>
+                <span class="note-course">{{ note.course_name }}</span>
+            </div>
+            <p>{{ note.summary|linebreaks|truncatewords:30 }}</p>
+            <small style="color:var(--text-muted);">📅 {{ note.created_at|date:"Y/m/d" }}</small>
+        </div>
+        {% empty %}
+        <p style="text-align:center; opacity:0.5;">هنوز یادداشتی ثبت نشده!</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
